@@ -40,6 +40,8 @@
 
 Download prebuilt binaries (`Open-HP-Prime-Kit-macOS-arm64.app.zip`, `hp-prime-native-macos-arm64.tar.gz`, `hp-prime-native-linux-x86_64.tar.gz`, `hp-prime-native-windows-x86_64.zip`, and `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/Whykeess/open-hp-prime-kit/releases), or build from source below.
 
+> On macOS, the prebuilt `.app` is ad-hoc signed (not notarized); if Gatekeeper blocks it after unzipping, run `xattr -cr "Open HP Prime Kit.app"`.
+
 ### Build from Source
 
 Install the [Rust toolchain](https://rustup.rs/) once, connect your HP Prime with a **data-capable** Micro-USB cable (not charge-only), and turn the calculator **ON**.

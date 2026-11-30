@@ -12,7 +12,10 @@
 
 ## Status
 
-**Alpha** — `check_ready`, `send_file` (Legacy V1 & Protocol V2), `recv_backup`, `recv_screen`, and `sync_date_time_now` have been exercised on physical **HP Prime G2 (`03F0:2441`)** hardware on macOS. **HP Prime G1** (`03F0:1541`, `03F0:0441`) VID:PID matching and 64 B framing are implemented and tested offline with `MockTransport`, not yet verified on physical G1 hardware.
+> [!NOTE]
+> This is a personal tool and may be archived if I don't have the time, don't hit meaningful bugs, or forget about it.
+
+**v1.0.0** — Core USB HID operations (`check_ready`, `send_file` Legacy V1 & Protocol V2, `recv_backup`, `recv_screen`, `sync_date_time_now`) are hardware-tested on physical **HP Prime G2 (`03F0:2441`)** on macOS. **HP Prime G1** (`03F0:1541`, `03F0:0441`), Linux, and Windows are implemented and tested in CI with `MockTransport`, pending live hardware verification.
 
 <p align="center">
   <img src="docs/gui-preview.png" width="840" alt="Open HP Prime Kit desktop GUI with PPL linter and screen capture" />
@@ -20,7 +23,7 @@
 
 ## Features
 
-- **Calculator Explorer**: Browse user and built-in apps (`&Apps`), programs, notes, lists, and matrices with live filtering (`0xF9`).
+- **Calculator Explorer**: Browse user and built-in apps (with **Built-in** toggle), programs, notes, lists, and matrices with live filtering (`0xF9`).
 - **Note & PPL Editor**: Strip `CSWD` trailers and decode UTF-16LE notes, extract HP PPL source (`.hpprgm`, `.ppl`, `.hpppl`), lint common mistakes (`LOCAL` order, `!=`/`&&`/`||`, unclosed blocks), scaffold `.hpappdir` bundles, and upload edits over USB (`0xF7`).
 - **Screen Capture & Virtual Keypad**: Export `320x240` PNG screenshots or toggle `1.5 s` live polling (`0xFC`), switch Dark/Light themes, and toggle the experimental 5-column remote keypad (`0xEC`).
 - **CLI & File Watcher**: Scriptable transfers, single-object fetch (`0xF8` with `0xF9` fallback), full backups, clock sync (`0xE7`), chat banners (`0xF2`), and auto-sync on save.
@@ -34,6 +37,10 @@
 | **HP Prime G1 (`fw < 8151`)** | `03F0:0441` | 64 B IN / 64 B OUT | Legacy V1 (`0x00..=0xFE`) | `MockTransport` only (G1 hardware unverified) |
 
 ## Install & Run
+
+Download prebuilt binaries (`Open-HP-Prime-Kit-macOS-arm64.app.zip`, `hp-prime-native-macos-arm64.tar.gz`, `hp-prime-native-linux-x86_64.tar.gz`, `hp-prime-native-windows-x86_64.zip`, and `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/Whykeess/open-hp-prime-kit/releases), or build from source below.
+
+### Build from Source
 
 Install the [Rust toolchain](https://rustup.rs/) once, connect your HP Prime with a **data-capable** Micro-USB cable (not charge-only), and turn the calculator **ON**.
 
@@ -154,6 +161,7 @@ cargo bench -p hp-prime-native
 - [docs/PROTOCOL.md](docs/PROTOCOL.md) — wire opcodes, V1/V2 framing, and `.hpappdir` serialization.
 - [docs/SUPPORTED_HARDWARE.md](docs/SUPPORTED_HARDWARE.md) — verified vs. untested hardware matrix.
 - [docs/architecture.md](docs/architecture.md) — crate & module map.
+- [CHANGELOG.md](CHANGELOG.md) — release notes and version history.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contributor workflow & verification rules.
 
 ## License

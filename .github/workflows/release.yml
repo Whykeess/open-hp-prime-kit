@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p artifacts dist
           target/release/hp-prime-native bundle-app --output dist
-          ditto -c -k --sequesterRsrc --keepParent "dist/Open HP Prime Kit.app" "artifacts/Open-HP-Prime-Kit-macOS.app.zip"
+          ditto -c -k --sequesterRsrc --keepParent "dist/Open HP Prime Kit.app" "artifacts/Open-HP-Prime-Kit-macOS-$(uname -m).app.zip"
           tar -czf "artifacts/hp-prime-native-macos-$(uname -m).tar.gz" -C target/release hp-prime-native
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a USB transfer failure, file parsing issue, or GUI bug (please include VID:PID and debug logs).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Host Operating System
+      options:
+        - macOS (Apple Silicon / Intel)
+        - Linux (Ubuntu / Fedora / Arch / Other)
+        - Windows 10 / 11
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Calculator Hardware & USB VID:PID
+      options:
+        - HP Prime G2 (03F0:2441)
+        - HP Prime G1 fw >= 8151 (03F0:1541)
+        - HP Prime G1 fw < 8151 (03F0:0441)
+        - Offline / File-only (no USB calculator connected)
+        - Other / Unknown
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Calculator Firmware Version
+      description: Run `hp-prime-native info` or check Help -> Tree -> About on the calculator (please redact serial numbers).
+      placeholder: e.g. V2.060.650 or build 15157
+  - type: textarea
+    id: logs
+    attributes:
+      label: "`hp-prime-native list` & `HP_PRIME_DEBUG=1` Output"
+      description: Paste command output or Activity Log lines with serial numbers removed.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Connect calculator directly over USB...
+        2. Run `hp-prime-native ...`
+        3. Observe timeout / error...

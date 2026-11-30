@@ -1,0 +1,24 @@
+[package]
+name = "hp-prime-ck"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+readme = "../../README.md"
+documentation = "https://github.com/Whykeess/open-hp-prime-kit/blob/main/docs/architecture.md"
+repository = "https://github.com/Whykeess/open-hp-prime-kit"
+description = "Legacy (maintenance-only) macOS Wine wrapper for the official HP Prime Connectivity Kit"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+cab = "0.6"
+msi = "0.8"
+roxmltree = "0.20"
+sha2 = "0.10"
+hex = "0.4"
+tar = "0.4"
+xz2 = "0.1"
+ureq = "2"
+plist = "1"
+tempfile = "3"

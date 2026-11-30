@@ -1,0 +1,4 @@
+[workspace]
+members = ["crates/hp-prime-native", "crates/hp-prime-ck"]
+default-members = ["crates/hp-prime-native"]
+resolver = "2"

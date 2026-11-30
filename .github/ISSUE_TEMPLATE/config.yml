@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Supported Hardware Matrix
+    url: https://github.com/Whykeess/open-hp-prime-kit/blob/main/docs/SUPPORTED_HARDWARE.md
+    about: Check which calculator models and host OS combinations have been tested on live hardware.
+  - name: USB HID Protocol Specification
+    url: https://github.com/Whykeess/open-hp-prime-kit/blob/main/docs/PROTOCOL.md
+    about: Wire opcodes, V1/V2 packet framing, and .hpappdir serialization reference.

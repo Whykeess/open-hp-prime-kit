@@ -1,0 +1,45 @@
+name: Hardware Verification Report
+description: Share live USB HID test results for G1 (`03F0:0441` / `03F0:1541`), Linux, Windows, or new firmware.
+title: "[Hardware]: "
+labels: ["hardware-report"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Calculator Model & VID:PID
+      options:
+        - HP Prime G2 (03F0:2441)
+        - HP Prime G1 fw >= 8151 (03F0:1541)
+        - HP Prime G1 fw < 8151 (03F0:0441)
+        - Other VID:PID
+    validations:
+      required: true
+  - type: input
+    id: host_os
+    attributes:
+      label: Host OS & Architecture
+      placeholder: e.g. Ubuntu 24.04 x86_64, Windows 11 x64, macOS 15 arm64
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Operations Verified on Live Hardware
+      options:
+        - label: "`hp-prime-native list` detects VID:PID and IN/OUT report sizes"
+        - label: "`hp-prime-native ready` (`0xFF`) returns ACK"
+        - label: "`hp-prime-native info` (`0xFA`) prints firmware version"
+        - label: "`hp-prime-native screenshot` (`0xFC`) saves a valid PNG"
+        - label: "`hp-prime-native send` (`0xF7`) transfers small program (< 15 KB)"
+        - label: "`hp-prime-native send` transfers large app / V2 payload (> 250 KB)"
+        - label: "`hp-prime-native get` (`0xF8` / `0xF9` fallback) downloads object"
+        - label: "`hp-prime-native backup` (`0xF9`) completes without timeout"
+        - label: "`hp-prime-native key` (`0xEC`) triggers expected calculator keypress"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Capture / Command Output (redact serial numbers!)
+      description: Paste `list`, `info`, and `HP_PRIME_DEBUG=1` output so `docs/SUPPORTED_HARDWARE.md` can record verified evidence.
+      render: bash
+    validations:
+      required: true

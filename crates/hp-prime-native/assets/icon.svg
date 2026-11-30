@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- macOS App Icon Squircle Boundary -->
+    <rect id="squircle" x="100" y="100" width="824" height="824" rx="185" ry="185" />
+    <clipPath id="squircle-clip">
+      <use href="#squircle" />
+    </clipPath>
+
+    <!-- Calculator Silhouette Clip -->
+    <rect id="calc-body" x="266" y="156" width="492" height="712" rx="54" ry="54" />
+    <clipPath id="calc-clip">
+      <use href="#calc-body" />
+    </clipPath>
+
+    <!-- Screen Clip -->
+    <rect id="screen-rect" x="302" y="196" width="420" height="288" rx="22" ry="22" />
+    <clipPath id="screen-clip">
+      <use href="#screen-rect" />
+    </clipPath>
+
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222832" />
+      <stop offset="55%" stop-color="#171B22" />
+      <stop offset="100%" stop-color="#101318" />
+    </linearGradient>
+
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+    </linearGradient>
+
+    <linearGradient id="screen-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1320" />
+      <stop offset="100%" stop-color="#070B12" />
+    </linearGradient>
+
+    <linearGradient id="curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+
+    <linearGradient id="curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0" />
+    </linearGradient>
+
+    <linearGradient id="metal-deck" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D2D6DC" />
+      <stop offset="100%" stop-color="#A6ADB7" />
+    </linearGradient>
+
+    <linearGradient id="body-shell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262A31" />
+      <stop offset="100%" stop-color="#181B20" />
+    </linearGradient>
+
+    <radialGradient id="ambient-glow" cx="50%" cy="32%" r="52%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.0" />
+    </radialGradient>
+
+    <filter id="calc-shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <!-- Outer Squircle Base -->
+  <g clip-path="url(#squircle-clip)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg-grad)" />
+    <rect x="100" y="100" width="824" height="824" fill="url(#ambient-glow)" />
+  </g>
+  <use href="#squircle" fill="none" stroke="url(#rim-grad)" stroke-width="3" />
+
+  <!-- Calculator Shadow & Shell -->
+  <g filter="url(#calc-shadow)">
+    <use href="#calc-body" fill="url(#body-shell)" />
+  </g>
+
+  <!-- Calculator Interior Clipped cleanly -->
+  <g clip-path="url(#calc-clip)">
+    <!-- Lower Brushed-Silver Aluminum Deck -->
+    <rect x="266" y="576" width="492" height="296" fill="url(#metal-deck)" />
+    <!-- Crisp seam between obsidian bezel and metal deck -->
+    <rect x="266" y="574" width="492" height="3" fill="#0A0C0F" opacity="0.65" />
+    <rect x="266" y="577" width="492" height="2" fill="#FFFFFF" opacity="0.45" />
+
+    <!-- Screen Frame & Background -->
+    <use href="#screen-rect" fill="url(#screen-bg)" stroke="#334155" stroke-width="2.5" />
+
+    <!-- Screen Plot Graphics -->
+    <g clip-path="url(#screen-clip)">
+      <!-- Subtle Cartesian Gridlines -->
+      <g stroke="#1E293B" stroke-width="2">
+        <line x1="302" y1="268" x2="722" y2="268" />
+        <line x1="302" y1="340" x2="722" y2="340" />
+        <line x1="302" y1="412" x2="722" y2="412" />
+        <line x1="407" y1="196" x2="407" y2="484" />
+        <line x1="512" y1="196" x2="512" y2="484" />
+        <line x1="617" y1="196" x2="617" y2="484" />
+      </g>
+      <!-- Center Axes -->
+      <line x1="302" y1="340" x2="722" y2="340" stroke="#334155" stroke-width="3" />
+      <line x1="512" y1="196" x2="512" y2="484" stroke="#334155" stroke-width="3" />
+
+      <!-- Soft Area Fill Under Cubic Curve -->
+      <path d="M 302 456 C 378 214, 434 214, 496 340 C 558 466, 616 440, 722 216 L 722 484 L 302 484 Z"
+            fill="url(#curve-fill)" />
+
+      <!-- Crisp Cubic Graph Curve -->
+      <path d="M 302 456 C 378 214, 434 214, 496 340 C 558 466, 616 440, 722 216"
+            fill="none" stroke="url(#curve-grad)" stroke-width="18" stroke-linecap="round" />
+
+      <!-- Highlight Node on Local Maximum -->
+      <circle cx="419.3" cy="256.5" r="14" fill="#F97316" />
+      <circle cx="419.3" cy="256.5" r="6" fill="#FFFFFF" />
+    </g>
+
+    <!-- Minimal Upper Control Strip (Function keys + Dial) -->
+    <!-- Left pair of dark soft-keys -->
+    <rect x="306" y="504" width="66" height="44" rx="11" fill="#13161B" stroke="#343B46" stroke-width="2" />
+    <rect x="386" y="504" width="58" height="44" rx="11" fill="#13161B" stroke="#343B46" stroke-width="2" />
+    <!-- Minimal Rocker / Dial -->
+    <circle cx="512" cy="526" r="32" fill="#14171D" stroke="#3B424E" stroke-width="2.5" />
+    <circle cx="512" cy="526" r="11" fill="#2A303B" />
+    <!-- Right pair of dark soft-keys -->
+    <rect x="580" y="504" width="58" height="44" rx="11" fill="#13161B" stroke="#343B46" stroke-width="2" />
+    <rect x="652" y="504" width="66" height="44" rx="11" fill="#13161B" stroke="#343B46" stroke-width="2" />
+
+    <!-- Minimal Clean Geometric Keypad (4x3 grid, zero blurry text) -->
+    <!-- Row 1 -->
+    <rect x="306" y="604" width="90" height="58" rx="13" fill="#EA6A20" />
+    <rect x="414" y="604" width="90" height="58" rx="13" fill="#F1F5F9" />
+    <rect x="520" y="604" width="90" height="58" rx="13" fill="#F1F5F9" />
+    <rect x="628" y="604" width="90" height="58" rx="13" fill="#E2E8F0" />
+
+    <!-- Row 2 -->
+    <rect x="306" y="680" width="90" height="58" rx="13" fill="#2563EB" />
+    <rect x="414" y="680" width="90" height="58" rx="13" fill="#F1F5F9" />
+    <rect x="520" y="680" width="90" height="58" rx="13" fill="#F1F5F9" />
+    <rect x="628" y="680" width="90" height="58" rx="13" fill="#E2E8F0" />
+
+    <!-- Row 3 -->
+    <rect x="306" y="756" width="90" height="58" rx="13" fill="#CBD5E1" />
+    <rect x="414" y="756" width="90" height="58" rx="13" fill="#F1F5F9" />
+    <rect x="520" y="756" width="198" height="58" rx="13" fill="#F8FAFC" />
+  </g>
+
+  <!-- Subtle Outer Rim on Calculator Body -->
+  <use href="#calc-body" fill="none" stroke="#475569" stroke-width="2.5" opacity="0.65" />
+</svg>
